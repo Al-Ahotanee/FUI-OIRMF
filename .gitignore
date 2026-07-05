@@ -1,0 +1,28 @@
+# Apache folder protection
+.htaccess
+
+# Local environment
+.env
+.env.local
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Build artifacts (kept out of git but Render reads them from the repo)
+# Dockerfile, render.yaml, *.conf, *.ini must remain tracked.
+
+# Local uploads (never commit user evidence)
+uploads/*
+!uploads/.gitkeep
+
+# Logs
+*.log
+nginx-error.log
+php-error.log
+
+# Tests / temp
+*.tmp
+*.bak
