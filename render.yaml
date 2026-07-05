@@ -1,0 +1,40 @@
+# =====================================================================
+# render.yaml — Render Blueprint for one-click deployment of FUD OIRMF
+# =====================================================================
+# Push this repo to GitHub/GitLab, then in Render:
+#   New -> Blueprint -> pick this repo.
+# Render will read this file and provision:
+#   1. A web service (this Dockerfile) — the PHP SPA + API
+#   2. A Neon PostgreSQL database — must be created separately
+#      (Render's blueprint can't auto-create Neon; see README.md)
+# =====================================================================
+services:
+  - type: web
+    name: fud-oirmf
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /index.php
+    autoDeploy: true
+    envVars:
+      # Neon connection string. Get this from your Neon dashboard.
+      # Format: postgres://USER:PASSWORD@HOST:PORT/DBNAME?sslmode=require
+      - key: DATABASE_URL
+        sync: false
+      # Optional fallback individual env vars (only used if DATABASE_URL is empty)
+      - key: DB_HOST
+        sync: false
+      - key: DB_PORT
+        value: "5432"
+      - key: DB_USER
+        sync: false
+      - key: DB_PASS
+        sync: false
+      - key: DB_NAME
+        sync: false
+      - key: DB_SSLMODE
+        value: "require"
+      # Marks that we're running on Render (used by api.php for SSL default)
+      - key: RENDER
+        value: "true"
